@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 from uuid import UUID
 
+import pywintypes
 from pydantic import BaseModel, Field
 
 from .models import ResourceKind, TerminalTabSnapshot, WindowResource
@@ -292,7 +293,10 @@ def match_terminal_windows(
     dpis: Dict[int, int] = {}
     if monitors:
         for live in unmatched_live:
-            monitor = monitor_for_window(live.hwnd, monitors)
+            try:
+                monitor = monitor_for_window(live.hwnd, monitors)
+            except (pywintypes.error, OSError, ValueError, TypeError):
+                continue
             if monitor:
                 dpis[live.hwnd] = monitor.dpi
 
