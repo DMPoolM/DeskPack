@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "DeskPack Browser Connector",
+  "version": "0.1.3",
+  "description": "Capture and restore browser windows for DeskPack.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCDV9FdUZHgy231ov+3QM9QC/gwDKj24xzrQinjr4v/qq7LaK8MWlzxOkcxn/ou4lCYBkr1DD55eF5lQB10YkouX6lR04yMV36t/sTchuiqO3XswlLXm5YFuGAOHdGZGSsTQAPh2OoR70UDjttqEQTGU+saWvt3hISmgDtEUQNnEijjb41FS8JJLTzSSrJ7qKwCLxXGfJk+1DqEyFBg+1GmuIP+UB++aWBZToRzZPtl744drV65cymRip7L8JCaOjkuvEn7mhxRay5ShUBHGKBsjfI79IIQT7gGHYkeaSN3/JNHRsLJAJF9rITDmW94qWC26dZ2jA7RFzK3sigBYvQIDAQAB",
+  "permissions": ["tabs", "tabGroups", "storage", "nativeMessaging", "alarms"],
+  "host_permissions": ["file:///*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "DeskPack"}
+}

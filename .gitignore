@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# 测试与工具缓存
+.pytest_cache/
+.test-tmp/
+.coverage
+htmlcov/
+
+# 构建产物
+build/
+dist/
+dist-*/
+
+# 用户数据(工作包与备份不入库)
+*.wspack
+*.wspack.bak
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

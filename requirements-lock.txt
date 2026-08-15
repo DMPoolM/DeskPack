@@ -1,0 +1,41 @@
+# DeskPack 完整依赖锁(含传递依赖,版本取自当前环境,已排除 extras)。
+# 重新生成：python tools/make_lock.py
+
+# 运行时依赖
+annotated-types==0.7.0
+comtypes==1.4.16
+psutil==7.0.0
+pydantic==2.11.9
+pydantic-core==2.33.2
+PySide6==6.9.3
+PySide6_Addons==6.9.3
+PySide6_Essentials==6.9.3
+pyvda==0.6.0
+pywin32==311
+shiboken6==6.9.3
+typing-extensions==4.14.1
+typing-inspection==0.4.1
+
+# 构建依赖
+altgraph==0.17.5
+importlib-metadata==8.7.0
+packaging==25.0
+pefile==2024.8.26
+PyInstaller==6.21.0
+pyinstaller-hooks-contrib==2026.6
+pywin32-ctypes==0.2.3
+setuptools==78.1.1
+zipp==3.23.0
+
+# 测试依赖
+colorama==0.4.6
+coverage==7.10.7
+exceptiongroup==1.3.0
+iniconfig==2.1.0
+packaging==25.0
+pluggy==1.6.0
+pygments==2.19.2
+pytest==8.4.2
+pytest-cov==7.0.0
+tomli==2.2.1
+typing-extensions==4.14.1
