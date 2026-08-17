@@ -78,40 +78,21 @@ DeskPack 把当前(或全部)虚拟桌面上的工作状态保存为本地 `.wsp
 
 ## 快速开始
 
-### 1. 构建 portable 应用
+### 1. 下载并运行(免安装)
 
-```powershell
-.\build.ps1
-```
+从 [Releases](https://github.com/DMPoolM/DeskPack/releases) 下载
+`DeskPack-<版本>-portable-win64.zip`,解压后直接运行 `DeskPack.exe`。
 
-脚本会安装锁定依赖、运行测试、检查扩展 JavaScript 语法、执行 PyInstaller、复制
-浏览器扩展并运行冻结版 `--self-test`(含离屏 UI 冒烟)。解释器可通过
-`-Python 'E:\Anaconda\envs\codeagent\python.exe'` 或环境变量 `DESKPACK_PYTHON`
-指定。输出:
+- 绿色便携,无需安装;默认工作包库位于 `%USERPROFILE%\Documents\DeskPack`
+- 程序未签名,首次运行如被 SmartScreen 拦截,点击“更多信息”→“仍要运行”
+- 关闭主窗口后程序驻留托盘,以保持浏览器连接;重复启动只会激活已有窗口,不会多开
 
-```text
-dist\DeskPack\
-  DeskPack.exe
-  browser_extension\
-  _internal\
-```
-
-直接运行 `dist\DeskPack\DeskPack.exe`。默认工作包库位于
-`%USERPROFILE%\Documents\DeskPack`。关闭主窗口后程序驻留托盘,以保持浏览器连接。
-
-开发模式运行:
-
-```powershell
-pip install -e .
-python -m deskpack
-```
-
-### 2. 安装浏览器扩展
+### 2. 安装浏览器扩展(可选,保存浏览器标签页需要)
 
 1. 在 Edge 打开 `edge://extensions`(或 Chrome 打开 `chrome://extensions`),开启“开发者模式”
-2. 选择“加载解压缩的扩展”,指向 `dist\DeskPack\browser_extension`
-3. 回到 DeskPack,点击工具栏电脑图标“注册浏览器连接”(开发模式不能注册 Python 解释器,必须从构建后的 EXE 执行)
-4. 重新加载扩展或重启浏览器,DeskPack 显示浏览器已连接
+2. 选择“加载解压缩的扩展”,指向解压目录中的 `browser_extension`
+3. 回到 DeskPack,点击工具栏电脑图标“注册浏览器连接”
+4. 重新加载扩展或重启浏览器,直到 DeskPack 显示浏览器已连接
 
 需要保存本地网页或 `file://` 页面时,在扩展详情页开启“允许访问文件网址”。
 
@@ -120,6 +101,8 @@ python -m deskpack
 1. 输入工作包名称,选择“当前虚拟桌面”或“所有虚拟桌面”,填写上下文说明
 2. 点击“仅保存”或“保存并关闭”,在预览中排除不需要的窗口
 3. 恢复时在左侧选择工作包并点击恢复,按提示处理桌面缺失与路径重定位
+
+> 从源码构建请见 [构建与测试](#构建与测试)。
 
 ## 架构
 
@@ -178,6 +161,28 @@ python -m pytest -q -p no:cacheprovider
 node --check browser_extension\background.js
 .\build.ps1
 ```
+
+`build.ps1` 会安装锁定依赖、运行测试、检查扩展 JavaScript 语法、清理旧产物、
+执行 PyInstaller、复制浏览器扩展并运行冻结版 `--self-test`(含离屏 UI 冒烟)。
+解释器可通过 `-Python 'E:\Anaconda\envs\codeagent\python.exe'` 或环境变量
+`DESKPACK_PYTHON` 指定,输出到:
+
+```text
+dist\DeskPack\
+  DeskPack.exe
+  browser_extension\
+  _internal\
+```
+
+开发模式运行:
+
+```powershell
+pip install -e .
+python -m deskpack
+```
+
+> 开发模式不能把 Python 解释器注册为 Native Host,浏览器连接必须从构建后的
+> EXE 注册。
 
 依赖锁文件由 `tools/make_lock.py` 生成(钉住全部传递依赖并排除 extras),
 应用图标由 `tools/make_icon.py` 生成到 `assets\deskpack.ico`。
