@@ -19,6 +19,7 @@
   <img src="https://img.shields.io/badge/Windows-11-blue" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Python-3.9-blue" alt="Python 3.9" />
   <img src="https://img.shields.io/badge/测试-50%20passed-brightgreen" alt="测试状态" />
+  <img src="https://img.shields.io/badge/许可证-MIT-blue" alt="许可证" />
 </p>
 
 ## 简介
@@ -201,4 +202,4 @@ node --check browser_extension\background.js
 
 ## 许可证
 
-当前未选择开源许可证,保留所有权利。如计划复用代码,请与作者联系。
+本项目采用 [MIT License](LICENSE) 开源,版权归 Fanze Meng 所有。

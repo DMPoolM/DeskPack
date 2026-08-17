@@ -20,6 +20,7 @@
   <img src="https://img.shields.io/badge/Windows-11-blue" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Python-3.9-blue" alt="Python 3.9" />
   <img src="https://img.shields.io/badge/tests-50%20passed-brightgreen" alt="Tests" />
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="License" />
 </p>
 
 ## About
@@ -210,5 +211,4 @@ independent implementation:
 
 ## License
 
-No open-source license has been chosen yet; all rights are reserved. Please
-contact the author if you plan to reuse the code.
+This project is open source under the [MIT License](LICENSE), copyright Fanze Meng.
