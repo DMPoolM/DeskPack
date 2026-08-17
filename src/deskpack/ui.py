@@ -392,7 +392,7 @@ class MainWindow(QMainWindow):
         clients = self.bridge.clients
         self.browser_status.setText("浏览器连接：" + ("；".join(clients) if clients else "未连接（仍可保存其他应用）"))
 
-    def _start_task(self, function, on_done=None, on_error=None, *args, **kwargs) -> None:
+    def _start_task(self, function, *args, on_done=None, on_error=None, **kwargs) -> None:
         keep_alive(
             run_task(function, *args, on_done=on_done, on_error=on_error, **kwargs),
             self._tasks,

@@ -18,6 +18,7 @@ if (-not (Test-Path $Python)) {
 $env:PYTHONNOUSERSITE = '1'
 & $Python -m pip install --no-user --disable-pip-version-check -r requirements-lock.txt
 if ($LASTEXITCODE -ne 0) { throw "依赖安装失败，exit code $LASTEXITCODE" }
+New-Item -ItemType Directory -Force -Path "$PSScriptRoot\.test-tmp" | Out-Null
 & $Python -m pytest -q -p no:cacheprovider --basetemp="$PSScriptRoot\.test-tmp\build"
 if ($LASTEXITCODE -ne 0) { throw "测试失败，exit code $LASTEXITCODE" }
 
