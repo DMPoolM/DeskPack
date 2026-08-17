@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/DeskPack-0.1.1-1f6b4f" alt="DeskPack 版本" />
+  <img src="https://img.shields.io/badge/DeskPack-0.1.2-1f6b4f" alt="DeskPack 版本" />
   <img src="https://img.shields.io/badge/扩展-0.1.3-1f6b4f" alt="浏览器扩展版本" />
   <img src="https://img.shields.io/badge/Windows-11-blue" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Python-3.9-blue" alt="Python 3.9" />
@@ -58,6 +58,7 @@ DeskPack 把当前(或全部)虚拟桌面上的工作状态保存为本地 `.wsp
 - 拒绝路径穿越、绝对路径条目、符号链接、重复条目、异常压缩比与过大内容
 - 外部导入包检查高风险启动器;信任记录绑定工作包 SHA-256,文件被修改后恢复前必须重新确认
 - 所有程序以独立 executable + argv 启动,不使用 shell
+- 单实例运行:重复启动会激活已有窗口,不会产生第二个实例和多余托盘图标
 - 浏览器链路仅使用当前用户命名管道,不开放 HTTP/WebSocket 端口
 
 ## 支持的应用程序

@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/DeskPack-0.1.1-1f6b4f" alt="DeskPack version" />
+  <img src="https://img.shields.io/badge/DeskPack-0.1.2-1f6b4f" alt="DeskPack version" />
   <img src="https://img.shields.io/badge/extension-0.1.3-1f6b4f" alt="Browser extension version" />
   <img src="https://img.shields.io/badge/Windows-11-blue" alt="Windows 11" />
   <img src="https://img.shields.io/badge/Python-3.9-blue" alt="Python 3.9" />
@@ -62,6 +62,7 @@ and safety checks for imported packages.
 - Rejects path traversal, absolute entries, symlinks, duplicate entries, abnormal compression ratios, and oversized content
 - Imported packages are checked for high-risk launchers; trust records are bound to the package SHA-256, so modified packages must be re-confirmed before restore
 - Every program is started with an explicit executable and argv list — never through a shell
+- Single instance: launching again activates the existing window instead of starting a second instance and piling up tray icons
 - The browser link uses a per-user named pipe only; no HTTP/WebSocket ports are opened
 
 ## Supported applications
